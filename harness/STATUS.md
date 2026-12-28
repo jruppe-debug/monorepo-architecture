@@ -5,6 +5,9 @@
 - GitHub CLI: installed and authenticated for jruppe-debug.
 - Local eval: passed for harness generation and tool/domain inventory.
 - Ollama: installed and executable by absolute path; verified ollama 0.40.26 and llama3.1:latest is available locally.
+- Ollama tunnel: laptop/desktop response containing TUNNEL_OK was reported/verified in user output.
+- GPU: NVIDIA RTX 2060 reports 6144 MiB total memory in nvidia-smi.
+- Ollama processor split: llama3.1:latest 4096-context run reported 25% GPU / 75% CPU.
 - Windows OpenSSH: capability installed, sshd.exe present, sshd running and automatic.
 - PATH caveat: Ollama and possibly other installed CLIs may not be visible to a newly opened PATH until shell/PATH refresh or explicit absolute-path configuration.
 - Workflow loop: context ingestion, buildout, and Node CPU profile stages execute locally.
