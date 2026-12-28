@@ -127,18 +127,98 @@ tailscale status
 tailscale ip -4
 ```
 
-For local GPU/Ollama use, prefer SSH port forwarding instead of exposing Ollama publicly:
+For local GPU/Ollama use, prefer SSH port forwarding instead of exposing Ollama publicly.
+
+Do not assume a hard-coded OpenSSH capability name: Windows capability revisions differ. Run an
+elevated PowerShell and let Windows report the exact server capability:
 
 ```powershell
-# Desktop: enable Windows OpenSSH Server (admin PowerShell)
-Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.0.0.1.0
-Start-Service sshd
-Set-Service -Name sshd -StartupType Automatic
+Get-WindowsCapability -Online |
+  Where-Object Name -Like 'OpenSSH.Server*' |
+  Format-Table Name,State
 
-# Laptop: create tunnel to desktop, then call Ollama on laptop
-ssh -L 11434:127.0.0.1:11434 <desktop-tailnet-name>
+# Diagnostic only:
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File .\harness\scripts\diagnose-windows-ssh.ps1
+
+# Install the exact detected server capability:
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File .\harness\scripts\diagnose-windows-ssh.ps1 -Install
+
+# If the capability installed but the service is still absent, reboot and rerun:
+Test-Path C:\Windows\System32\OpenSSH\sshd.exe
+Get-Service sshd
+Start-Service sshd
+Set-Service sshd -StartupType Automatic
 ```
 
-Keep SSH and Ollama firewall scope constrained to the private tailnet/VPN. Tailscale's Windows GUI
-and ACL policy can also provide an SSH route; test `tailscale ssh <user>@<desktop>` only if Tailscale
-SSH is enabled and allowed by policy.
+If `sshd.exe` never appears after an installed/rebooted server capability, repair/update Windows or
+use Tailscale SSH where supported rather than repeatedly adding the wrong capability name.
+
+Laptop verification:
+
+```powershell
+tailscale status
+$desktop = "<desktop-tailscale-ip>"
+Test-NetConnection $desktop -Port 22
+ssh <desktop-user>@$desktop
+```
+
+If Windows OpenSSH works, tunnel Ollama from the laptop:
+
+```powershell
+ssh -L 11434:127.0.0.1:11434 <desktop-user>@<desktop-tailscale-ip>
+```
+
+Keep SSH and Ollama firewall scope constrained to the private tailnet/VPN.
+
+### Loading laptop files into the desktop
+
+This is separate from Blender MCP and does not require port 9876 to be routed publicly.
+
+Recommended SSH/SFTP route after Windows OpenSSH works:
+
+From the laptop:
+
+```powershell
+sftp <desktop-user>@<desktop-tailscale-ip>
+put C:\path\to\project.zip C:/Users/<desktop-user>/LaptopIngest/project.zip
+```
+
+Or one-shot SCP:
+
+```powershell
+scp C:\path\to\project.zip <desktop-user>@<desktop-tailnet-ip>:C:/Users/<desktop-user>/LaptopIngest/
+```
+
+Create the desktop destination folder first. Blender can then open the copied `.blend` or project
+from that folder. This route transfers files; it does not make a laptop GPU remotely available
+unless the laptop uses Remote Desktop/SSH to execute on the desktop.
+
+GUI SMB alternative on desktop (admin PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force C:\Users\<desktop-user>\LaptopIngest | Out-Null
+New-SmbShare -Name LaptopIngest `
+  -Path C:\Users\<desktop-user>\LaptopIngest `
+  -FullAccess "$env:COMPUTERNAME\<desktop-user>"
+```
+
+From the laptop, in File Explorer enter `\\<desktop-tailscale-ip>\LaptopIngest` or map a drive:
+
+```cmd
+net use Z: \\<desktop-tailscale-ip>\LaptopIngest /user:<desktop-user> *
+```
+
+Scope SMB firewall 445 access to the tailnet and/or Tailscale interface rather than exposing
+Windows file sharing to all networks. SMB should not be used as an internet-exposed file service.
+
+For GPU/Blender work, preferred routes are:
+
+1. VS Code Remote SSH: laptop editor opens a remote desktop folder and runs commands on desktop.
+2. Windows Remote Desktop: laptop has the desktop GUI for interactive Blender.
+3. SSH/SFTP/SMB: laptop transfers files to desktop, while Blender rendering happens on desktop.
+
+Blender MCP is a local stdio/socket integration on the desktop. It is not automatically reachable
+as an MCP just because the laptop can SSH. To control it from the laptop, run the agent from a
+remote desktop/VS Code terminal on the desktop, or build an authenticated remote MCP bridge.
