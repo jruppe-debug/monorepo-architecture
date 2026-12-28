@@ -9,6 +9,7 @@
     "harness:validate": "node packages/harness-core/evals/run-evals.js",
     "harness:inventory": "powershell -NoProfile -ExecutionPolicy Bypass -File harness/scripts/inventory.ps1",
     "harness:local-eval": "powershell -NoProfile -ExecutionPolicy Bypass -File harness/scripts/local-eval.ps1",
+    "harness:blender-smoke": "powershell -NoProfile -ExecutionPolicy Bypass -File harness/scripts/smoke-blender-mcp.ps1",
     "harness:loop": "node packages/harness-core/workflow/run-loop.js"
   }
 }

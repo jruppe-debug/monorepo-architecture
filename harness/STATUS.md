@@ -5,6 +5,7 @@
 - GitHub CLI: installed and authenticated for jruppe-debug.
 - Local eval: passed for harness generation and tool/domain inventory.
 - Workflow loop: context ingestion, buildout, and Node CPU profile stages execute locally.
+- Blender MCP: runbook and prerequisite smoke test added; current smoke result is blocked because Claude, uv/uvx, and addon port 9876 are unavailable.
 - Profile finding: the current harness workload is too short to provide sufficient JavaScript optimization samples.
 - Missing on PATH/executable inventory: Claude, OpenCode, Copilot, Ollama, Tailscale, uv, Docker.
 - ERAP1-abstract was not found at either expected local path and was not claimed as scanned.

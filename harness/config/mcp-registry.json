@@ -4,7 +4,19 @@
     "read_only_first": true,
     "require_approval_for_writes": true
   },
-  "servers": {},
+  "servers": {
+    "blender": {
+      "enabled": false,
+      "transport": "stdio",
+      "command": "uvx",
+      "args": ["mcp-for-blender"],
+      "env_refs": [],
+      "permissions": ["read", "write"],
+      "source": "community",
+      "source_url": "https://github.com/ahujasid/mcp-for-blender",
+      "notes": "Requires Blender addon socket server. Default addon host/port: localhost:9876."
+    }
+  },
   "targets": {
     "claude": true,
     "opencode": true,
