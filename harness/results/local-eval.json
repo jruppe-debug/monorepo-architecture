@@ -1,17 +1,17 @@
 ﻿{
     "schemaVersion":  1,
-    "timestampUtc":  "2026-12-28T19:03:59.0096510Z",
+    "timestampUtc":  "2026-12-28T22:31:51.8554862Z",
     "repositoryRoot":  "C:\\Users\\JWRup\\monorepo-architecture",
     "git":  {
                 "branch":  "main",
-                "statusPorcelain":  "M harness/HANDOFF.md\r\n M harness/STATUS.md\r\n M package.json\r\n?? harness/config/stack.yaml\r\n?? harness/results/\r\n?? harness/scripts/local-eval.ps1",
-                "remote":  ""
+                "statusPorcelain":  "M harness/HANDOFF.md\r\n M harness/STATUS.md\r\n M harness/scripts/local-eval.ps1",
+                "remote":  "origin\thttps://github.com/jruppe-debug/monorepo-architecture.git (fetch)\r\norigin\thttps://github.com/jruppe-debug/monorepo-architecture.git (push)"
             },
     "github":  {
                    "present":  true,
                    "authenticated":  true,
                    "account":  "jruppe-debug",
-                   "detail":  "github.com\n  ✓ Logged in to github.com account jruppe-debug (keyring)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: gho_************************************\n  - Expiring token that gh refreshes automatically\n  - Token expires: 2026-12-29T00:44:27Z (in about 6 hours)\n  - Refresh token expires: 2027-06-28T16:44:27Z (in about 6 months)"
+                   "detail":  "github.com\n  ✓ Logged in to github.com account jruppe-debug (keyring)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: gho_************************************\n  - Expiring token that gh refreshes automatically\n  - Token expires: 2026-12-29T00:44:27Z (in about 2 hours)\n  - Refresh token expires: 2027-06-28T16:44:27Z (in about 6 months)"
                },
     "gpu":  [
                 {
@@ -87,8 +87,8 @@
                                        "role":  "Fallback coding-agent CLI"
                                    },
                        "ollama":  {
-                                      "present":  false,
-                                      "path":  null,
+                                      "present":  true,
+                                      "path":  "C:\\Users\\JWRup\\AppData\\Local\\Programs\\Ollama\\ollama.exe",
                                       "role":  "Local model runtime for GPU/offline fallback"
                                   },
                        "ssh":  {
@@ -154,11 +154,11 @@
                                                                                         "*.csv":  0,
                                                                                         "*.tsv":  0,
                                                                                         "*.xlsx":  0,
-                                                                                        "*.json":  7,
+                                                                                        "*.json":  10,
                                                                                         "*.py":  0,
                                                                                         "*.R":  0,
                                                                                         "*.ipynb":  0,
-                                                                                        "*.md":  7
+                                                                                        "*.md":  9
                                                                                     }
                                                                      }
                      },

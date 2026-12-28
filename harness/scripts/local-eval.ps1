@@ -18,6 +18,7 @@ foreach ($tool in $toolNames) {
     $standardPath = switch ($tool) {
         "gh" { "C:\Program Files\GitHub CLI\gh.exe" }
         "python" { "C:\Users\JWRup\AppData\Local\Programs\Python\Python311\python.exe" }
+        "ollama" { "C:\Users\JWRup\AppData\Local\Programs\Ollama\ollama.exe" }
         default { $null }
     }
     if ($standardPath -and (Test-Path $standardPath)) {
