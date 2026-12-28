@@ -1,0 +1,14 @@
+{
+  "phase": "3_flame_profile",
+  "timestampUtc": "2026-12-28T19:06:31.709Z",
+  "workload": "node packages/harness-core/evals/run-evals.js",
+  "status": "captured",
+  "artifacts": [
+    "cpu-profile.txt",
+    "isolate-000002352B38DEC0-91776-cpu-v8.log"
+  ],
+  "note": "Node CPU profile is a call-profile fallback; convert to a flame graph with an approved local tool.",
+  "findings": [
+    "No JavaScript call samples were reported; the workload is too short or the sample count is insufficient for optimization."
+  ]
+}

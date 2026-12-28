@@ -1,0 +1,16 @@
+{
+  "phase": "1_context_ingestion",
+  "timestampUtc": "2026-12-28T19:06:31.647Z",
+  "sources": [
+    {
+      "type": "repository",
+      "tool": "git",
+      "scope": "C:\\Users\\JWRup\\monorepo-architecture",
+      "branch": "main",
+      "status": "M AGENTS.md\n M harness/HANDOFF.md\n M harness/STATUS.md\n M package.json\n?? harness/WORKFLOW.md\n?? harness/config/workflow.yaml\n?? packages/harness-core/workflow/",
+      "trackedFileCount": 22
+    }
+  ],
+  "microTask": null,
+  "acceptanceCriteria": []
+}

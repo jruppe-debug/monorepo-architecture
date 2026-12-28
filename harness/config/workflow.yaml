@@ -1,0 +1,33 @@
+loop:
+  max_cycles: 3
+  stop_on:
+    - acceptance_criteria_met
+    - blocker_requires_human
+phases:
+  1_ingestion:
+    evidence_required:
+      - git_status
+      - relevant_files
+      - repository_or_mcp_results
+    output: evidence-manifest.json
+  2_buildout:
+    output: buildout-report.json
+  3_optimize:
+    profile_types:
+      - cpu
+      - wall_time
+      - io
+      - memory
+      - database
+    output: profile-report.json
+evidence:
+  source_types:
+    - repository
+    - mcp
+    - database
+    - research
+    - local_tool
+  never_claim:
+    - mcp_result_without_source
+    - test_passed_without_command
+    - optimization_without_before_after

@@ -4,6 +4,8 @@
 - In progress: control-plane foundation and cross-device routing scripts.
 - GitHub CLI: installed and authenticated for jruppe-debug.
 - Local eval: passed for harness generation and tool/domain inventory.
+- Workflow loop: context ingestion, buildout, and Node CPU profile stages execute locally.
+- Profile finding: the current harness workload is too short to provide sufficient JavaScript optimization samples.
 - Missing on PATH/executable inventory: Claude, OpenCode, Copilot, Ollama, Tailscale, uv, Docker.
 - ERAP1-abstract was not found at either expected local path and was not claimed as scanned.
 - Blocked: GitHub repository creation is temporarily blocked by a GitHub secondary rate limit.
