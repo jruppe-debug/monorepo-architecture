@@ -8,11 +8,15 @@ const devices = new Set(["desktop", "laptop"]);
 const routes = new Set(["local", "remote_gpu", "gpu"]);
 
 let failures = [];
+const combinations = new Set();
 for (const [index, row] of matrix.entries()) {
   if (!agents.has(row.agent)) failures.push(`${index}: unknown agent ${row.agent}`);
   if (!devices.has(row.device)) failures.push(`${index}: unknown device ${row.device}`);
   if (!routes.has(row.route)) failures.push(`${index}: unknown route ${row.route}`);
   if (row.expected !== "execute") failures.push(`${index}: unexpected expected value`);
+  const combination = `${row.agent}/${row.device}/${row.route}`;
+  if (combinations.has(combination)) failures.push(`${index}: duplicate combination ${combination}`);
+  combinations.add(combination);
 }
 
 const registryPath = path.resolve(__dirname, "../../../harness/config/mcp-registry.json");
