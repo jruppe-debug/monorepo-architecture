@@ -1,0 +1,27 @@
+default_cli: claude
+canonical_source: github
+fallbacks:
+  - copilot
+  - opencode
+local_fallback: ollama
+components:
+  github:
+    role: "Canonical versioned source, review, issues, remotes"
+  claude:
+    role: "Default coding/planning CLI"
+  opencode:
+    role: "Fallback multi-provider coding CLI"
+  copilot:
+    role: "Fallback coding assistance/CLI"
+  ollama:
+    role: "Local GPU/offline model fallback"
+  mcp:
+    role: "Shared external tool/data interface; native schemas remain client-specific"
+  tailscale:
+    role: "Private cross-device network"
+  ssh:
+    role: "Secure remote execution and VS Code transport"
+  markdown:
+    role: "Canonical instructions, memory, status, handoffs"
+  git:
+    role: "Checkpoints and canonical change history"

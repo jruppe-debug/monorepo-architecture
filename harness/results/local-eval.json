@@ -1,0 +1,168 @@
+﻿{
+    "schemaVersion":  1,
+    "timestampUtc":  "2026-12-28T19:03:59.0096510Z",
+    "repositoryRoot":  "C:\\Users\\JWRup\\monorepo-architecture",
+    "git":  {
+                "branch":  "main",
+                "statusPorcelain":  "M harness/HANDOFF.md\r\n M harness/STATUS.md\r\n M package.json\r\n?? harness/config/stack.yaml\r\n?? harness/results/\r\n?? harness/scripts/local-eval.ps1",
+                "remote":  ""
+            },
+    "github":  {
+                   "present":  true,
+                   "authenticated":  true,
+                   "account":  "jruppe-debug",
+                   "detail":  "github.com\n  ✓ Logged in to github.com account jruppe-debug (keyring)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: gho_************************************\n  - Expiring token that gh refreshes automatically\n  - Token expires: 2026-12-29T00:44:27Z (in about 6 hours)\n  - Refresh token expires: 2027-06-28T16:44:27Z (in about 6 months)"
+               },
+    "gpu":  [
+                {
+                    "Name":  "NVIDIA GeForce RTX 2060",
+                    "AdapterRAM":  4293918720,
+                    "DriverVersion":  "32.0.16.1088"
+                }
+            ],
+    "components":  {
+                       "git":  {
+                                   "present":  true,
+                                   "path":  "C:\\Program Files\\Git\\cmd\\git.exe",
+                                   "role":  "Canonical local/remote source control"
+                               },
+                       "node":  {
+                                    "present":  true,
+                                    "path":  "C:\\Program Files\\nodejs\\node.exe",
+                                    "role":  "JavaScript runtime for harness and package tooling"
+                                },
+                       "npm":  {
+                                   "present":  true,
+                                   "path":  "C:\\Program Files\\nodejs\\npm.cmd",
+                                   "role":  "Node package and workspace runner"
+                               },
+                       "python":  {
+                                      "present":  true,
+                                      "path":  "C:\\Users\\JWRup\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+                                      "role":  "General scientific and automation runtime"
+                                  },
+                       "py":  {
+                                  "present":  false,
+                                  "path":  null,
+                                  "role":  "Windows Python launcher"
+                              },
+                       "conda":  {
+                                     "present":  false,
+                                     "path":  null,
+                                     "role":  "Environment/package manager"
+                                 },
+                       "R":  {
+                                 "present":  true,
+                                 "path":  "",
+                                 "role":  "Statistical analysis runtime"
+                             },
+                       "Rscript":  {
+                                       "present":  false,
+                                       "path":  null,
+                                       "role":  "Non-interactive R execution"
+                                   },
+                       "code":  {
+                                    "present":  true,
+                                    "path":  "C:\\Users\\JWRup\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\code.cmd",
+                                    "role":  "VS Code editor/remote development"
+                                },
+                       "gh":  {
+                                  "present":  true,
+                                  "path":  "C:\\Program Files\\GitHub CLI\\gh.exe",
+                                  "role":  "GitHub CLI authentication and repository operations"
+                              },
+                       "claude":  {
+                                      "present":  false,
+                                      "path":  null,
+                                      "role":  "Default coding-agent CLI"
+                                  },
+                       "opencode":  {
+                                        "present":  false,
+                                        "path":  null,
+                                        "role":  "Primary/fallback multi-provider coding-agent CLI"
+                                    },
+                       "copilot":  {
+                                       "present":  false,
+                                       "path":  null,
+                                       "role":  "Fallback coding-agent CLI"
+                                   },
+                       "ollama":  {
+                                      "present":  false,
+                                      "path":  null,
+                                      "role":  "Local model runtime for GPU/offline fallback"
+                                  },
+                       "ssh":  {
+                                   "present":  true,
+                                   "path":  "C:\\Windows\\System32\\OpenSSH\\ssh.exe",
+                                   "role":  "Cross-device secure shell transport"
+                               },
+                       "tailscale":  {
+                                         "present":  false,
+                                         "path":  null,
+                                         "role":  "Private cross-device network transport"
+                                     },
+                       "uv":  {
+                                  "present":  false,
+                                  "path":  null,
+                                  "role":  "Fast Python tool/environment runner"
+                              },
+                       "docker":  {
+                                      "present":  false,
+                                      "path":  null,
+                                      "role":  "Optional isolated execution/runtime"
+                                  }
+                   },
+    "domainAssets":  {
+                         "C:\\Users\\JWRup\\Desktop":  {
+                                                           "present":  true,
+                                                           "counts":  {
+                                                                          "*.db":  0,
+                                                                          "*.sqlite":  0,
+                                                                          "*.sqlite3":  0,
+                                                                          "*.csv":  5,
+                                                                          "*.tsv":  0,
+                                                                          "*.xlsx":  165,
+                                                                          "*.json":  8517,
+                                                                          "*.py":  1775,
+                                                                          "*.R":  0,
+                                                                          "*.ipynb":  18,
+                                                                          "*.md":  1099
+                                                                      }
+                                                       },
+                         "C:\\Users\\JWRup\\boxing-tracker":  {
+                                                                  "present":  true,
+                                                                  "counts":  {
+                                                                                 "*.db":  0,
+                                                                                 "*.sqlite":  0,
+                                                                                 "*.sqlite3":  0,
+                                                                                 "*.csv":  0,
+                                                                                 "*.tsv":  0,
+                                                                                 "*.xlsx":  0,
+                                                                                 "*.json":  0,
+                                                                                 "*.py":  3,
+                                                                                 "*.R":  0,
+                                                                                 "*.ipynb":  0,
+                                                                                 "*.md":  4
+                                                                             }
+                                                              },
+                         "C:\\Users\\JWRup\\monorepo-architecture":  {
+                                                                         "present":  true,
+                                                                         "counts":  {
+                                                                                        "*.db":  0,
+                                                                                        "*.sqlite":  0,
+                                                                                        "*.sqlite3":  0,
+                                                                                        "*.csv":  0,
+                                                                                        "*.tsv":  0,
+                                                                                        "*.xlsx":  0,
+                                                                                        "*.json":  7,
+                                                                                        "*.py":  0,
+                                                                                        "*.R":  0,
+                                                                                        "*.ipynb":  0,
+                                                                                        "*.md":  7
+                                                                                    }
+                                                                     }
+                     },
+    "researchRoots":  {
+                          "C:\\Users\\jwrup\\ERAP1-abstract":  false
+                      }
+}
