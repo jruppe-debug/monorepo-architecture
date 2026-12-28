@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.generated/
+*.sqlite
+*.sqlite-*
+harness/config/devices.json
+node_modules/

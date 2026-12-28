@@ -1,0 +1,12 @@
+{
+  "name": "monorepo-architecture",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "harness:validate": "node packages/harness-core/evals/run-evals.js",
+    "harness:inventory": "powershell -NoProfile -ExecutionPolicy Bypass -File harness/scripts/inventory.ps1"
+  }
+}

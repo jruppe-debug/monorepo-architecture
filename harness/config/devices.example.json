@@ -1,0 +1,11 @@
+{
+  "desktop": {
+    "sshHost": "desktop",
+    "repoPath": "C:/Users/JWRup/monorepo-architecture",
+    "ollamaUrl": "http://desktop.tailnet-name.ts.net:11434"
+  },
+  "laptop": {
+    "sshHost": "laptop",
+    "repoPath": "C:/Users/<user>/monorepo-architecture"
+  }
+}

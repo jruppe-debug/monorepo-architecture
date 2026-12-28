@@ -1,0 +1,9 @@
+[
+  {"agent":"claude","device":"desktop","route":"local","expected":"execute"},
+  {"agent":"claude","device":"laptop","route":"remote_gpu","expected":"execute"},
+  {"agent":"opencode","device":"desktop","route":"local","expected":"execute"},
+  {"agent":"opencode","device":"laptop","route":"remote_gpu","expected":"execute"},
+  {"agent":"copilot","device":"desktop","route":"local","expected":"execute"},
+  {"agent":"copilot","device":"laptop","route":"remote_gpu","expected":"execute"},
+  {"agent":"ollama","device":"desktop","route":"gpu","expected":"execute"}
+]

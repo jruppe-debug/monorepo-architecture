@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "defaults": {
+    "read_only_first": true,
+    "require_approval_for_writes": true
+  },
+  "servers": {},
+  "targets": {
+    "claude": true,
+    "opencode": true,
+    "copilot": true
+  }
+}

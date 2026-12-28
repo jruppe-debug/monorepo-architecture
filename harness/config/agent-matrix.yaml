@@ -1,0 +1,12 @@
+routing:
+  default: claude
+  fallbacks:
+    - copilot
+    - opencode
+  local_gpu:
+    - ollama
+rules:
+  - "Never silently switch mid-task if permissions or data exposure change."
+  - "Use GitHub for canonical source control and review."
+  - "Do not claim subscription entitlements or model access that is not independently verified."
+
